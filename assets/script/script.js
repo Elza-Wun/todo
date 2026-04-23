@@ -3,20 +3,22 @@ const taskDateInp = document.querySelector(".form__date");
 const taskCreateBtn = document.querySelector(".form__create");
 const tasksDiv = document.querySelector(".tasks");
 
-const addDeleteFunctionToBtn = () => {
-  const tasks = document.querySelectorAll(".task");
-  tasks.forEach((task) => {
-    const deleteBtn = task.querySelector("button.task__delete");
-    deleteBtn.addEventListener("click", () => {
-      tasksDiv.removeChild(deleteBtn.parentNode);
-      localStorage.setItem("tasks", tasksDiv.innerHTML);
-    });
-  });
-};
+tasksDiv.addEventListener("click", (event) => {
+  const deleteBtn = event.target.closest(".task__delete")
+
+  if (deleteBtn) {
+    const task = deleteBtn.closest(".task")
+    task.remove()
+    localStorage.setItem("tasks", tasksDiv.innerHTML)
+  }
+})
+
 
 const allTasks = localStorage.getItem("tasks");
-tasksDiv.innerHTML = allTasks;
-addDeleteFunctionToBtn();
+if (allTasks) {
+  tasksDiv.innerHTML = allTasks;
+}
+
 
 // helper
 const datetimeFormatter = (datetime) => {
@@ -50,15 +52,20 @@ taskCreateBtn.addEventListener("click", () => {
   const newTask = createTask(taskNameInp.value, taskDateInp.value);
   const allTasks = tasksDiv.innerHTML + newTask;
   tasksDiv.innerHTML = allTasks;
-  taskNameInp.value = null;
-  taskDateInp.value = null;
+  taskNameInp.value = "";
+  taskDateInp.value = "";
   localStorage.setItem("tasks", allTasks);
   addDeleteFunctionToBtn();
 });
 
+
 // localStorage - локальное хранилище
 localStorage.setItem("name", JSON.stringify({ name: "bla bla" }));
 console.log(JSON.parse(localStorage.getItem("name")));
+
+
+
+
 
 // localStorage.setItem("name", "Elsa");
 // console.log(localStorage.getItem("name"));
